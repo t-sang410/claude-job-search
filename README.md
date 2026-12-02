@@ -132,7 +132,8 @@ tests/            pytest suite (runs against profile.example/)
 If you keep your profile or private add-ons in a private repo, `tools/export_public.py` makes a clean copy without them: it skips `profile/` and every path in `.publicignore`, then fails if any value from your real profile (name, email, phone, links, address, employers, project names) appears anywhere in the copy.
 
 ```bash
-.venv/bin/python -m tools.export_public --out ../job-search-public
+.venv/bin/python -m tools.export_public --out ../job-search-public           # first time, then git init there
+.venv/bin/python -m tools.export_public --out ../job-search-public --force   # later: refresh, keeping its .git
 ```
 
 ## Licence

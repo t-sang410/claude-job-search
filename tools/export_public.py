@@ -5,7 +5,9 @@
 Copies every file git tracks (plus new files git doesn't ignore), except:
   - profile/ (the candidate's own files), always;
   - every path in .publicignore (private add-ons such as the SCOPE puller).
-The copy has no git history: run `git init` there to start the public repo.
+The copy has no git history: run `git init` there to start the public repo. Re-exporting
+into an existing public clone with --force replaces every file but keeps its .git, so
+`git -C <out> status` then shows exactly what changed for the public repo.
 
 Then it checks the copy:
   - leaks: any personal value from the real profile (name, email, phone, links, address,
@@ -127,7 +129,10 @@ def export(out: Path, force: bool = False) -> dict:
     if out.exists() and any(out.iterdir()):
         if not force:
             raise SystemExit(f"export_public: {out} is not empty (use --force to replace it)")
-        shutil.rmtree(out)
+        for child in out.iterdir():  # replace everything but the public repo's own .git
+            if child.name == ".git":
+                continue
+            shutil.rmtree(child) if child.is_dir() and not child.is_symlink() else child.unlink()
     pats = patterns()
     files = repo_files()
     kept = [f for f in files if not excluded(f, pats)]
