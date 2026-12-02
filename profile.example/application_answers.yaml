@@ -1,0 +1,118 @@
+# Standard answers for filling application forms (workflows/fill_application.md).
+# FICTIONAL example. In your own profile/ this file is never committed: it holds your
+# address and self-identification answers.
+#
+# Rules:
+# - Only these answers, the facts in resume_content.yaml / candidate.yaml, the package's
+#   own documents, and answers the candidate gives in chat.
+# - A question not covered here is LEFT on the form and listed for the candidate. When they
+#   answer, add it under the right key (or `extra:`) with their OK, so the next form gets it.
+# - Anything marked `ask` is always left for the candidate.
+
+name:
+  legal_first: Jordan
+  legal_last: Lee
+  legal_full: Jordan Lee
+  preferred: Jordan          # every "preferred name" / "name you go by" box
+  pronouns: ask              # never infer
+
+contact:
+  email: jordan.lee@example.com
+  phone: "+1 604-555-0142"   # digits only where the box wants them
+  phone_type: ask
+  address:
+    street: ask
+    city: Vancouver
+    province: British Columbia   # "BC" where an abbreviation is wanted
+    postal_code: ask
+    country: Canada
+
+links:
+  linkedin: https://www.linkedin.com/in/jordan-lee-example/
+  github: https://github.com/jordan-lee-example
+  portfolio: https://github.com/jordan-lee-example   # use GitHub when a website is asked for
+  websites_rule: >-
+    Only the main GitHub profile, plus LinkedIn where a form asks for it. Never individual
+    repository links: delete any that a resume parse adds (Workday's Websites slots).
+
+education:
+  school: University of British Columbia
+  degree: Bachelor of Science (BSc)
+  major: Computer Science
+  start: 2024-09
+  expected_graduation: 2029-05
+  current_year: 3                # class standing "Junior" on US forms
+  gpa: ask                       # give only when a form REQUIRES it
+  enrolled_full_time: yes
+  returning_after_term: yes
+
+work_authorization:
+  citizenship: Canada
+  canada:
+    authorized: yes
+    requires_sponsorship: no
+  united_states:
+    authorized: no
+    requires_sponsorship_now: yes
+    requires_sponsorship_future: yes
+  elsewhere:
+    requires_sponsorship: yes
+
+availability:
+  earliest_start: 2027-01
+  rule: "Match the posting's term; if it offers options, say flexible. Never a narrower window than the posting allows."
+  full_time_during_term: yes
+  notice_period: none (student)
+  willing_to_relocate:
+    canada: yes
+    abroad: ask
+  remote_hybrid_onsite: any
+
+salary:
+  rule: >-
+    If the posting gives a pay range, enter its lower end (or the range itself in a text box).
+    With no range, enter the low end of the usual market rate for that role and city, as an
+    hourly figure for co-ops. Never leave a required salary box empty; say which number you
+    used in the summary.
+  canada_coop_default_hourly_cad: 22   # used only when the posting gives nothing
+
+skills_experience:
+  rule: >-
+    Years = whole years from the start below to today, rounded DOWN; under a year -> "less than 1 year".
+    Self-ratings follow those years, never the top level. A skill marked ask, or not listed,
+    is left for the candidate.
+  start:
+    Python: 2023
+    Java: 2024
+    SQL: 2025
+    Docker: 2026-05
+    Git: ask
+
+self_identification:           # voluntary questions; answer exactly these
+  gender: ask
+  ethnicity: ask
+  veteran: ask
+  disability: ask
+  gender_identity: ask
+  hispanic_or_latino: ask
+  lgbtq: ask
+  transgender: ask
+  sexual_orientation: ask
+  indigenous: ask
+
+how_did_you_hear:
+  scope: UBC Science Co-op
+  default: Online job board    # GitHub internship lists; use "Company website" if that's the only fit
+
+standard:
+  previously_worked_here: "No"         # unless the company is one of the jobs on the resume
+  relatives_at_company: ask
+  over_18: ask
+  criminal_record: ask
+  social_insurance_number: ask         # never type the number itself
+  outside_activities_continuing: ask
+  non_compete_or_restrictive_agreement: ask
+  referral: none
+
+# Answers the candidate supplied for questions that came up on forms (question -> answer).
+extra: {}

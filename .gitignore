@@ -1,0 +1,52 @@
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+*.pem
+*.key
+
+# Temporary processing files
+.tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+.claude/*
+!.claude/skills/
+!.claude/agents/
+*.swp
+*.swo
+
+# Generated application packages (personal docs)
+output/
+node_modules/
+
+# The candidate's own files (tools/candidate_profile.py). In this private repo the profile
+# files are tracked anyway (added before this rule / with git add -f), as their backup;
+# a fresh public clone never picks them up. The answers file is never committed anywhere.
+profile/
+config/application_answers.yaml
+
+# Postings the candidate drops in for the application-package skill
+postings/

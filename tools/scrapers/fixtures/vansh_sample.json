@@ -1,0 +1,10 @@
+[
+ {"active": true, "is_visible": true, "company_name": "Qualcomm", "title": "Camera Design Implementation Intern",
+  "locations": ["Vancouver, BC, Canada"], "season": "Summer 2027", "sponsorship": "Other",
+  "url": "https://careers.qualcomm.com/careers/job/1", "date_posted": 1780000000, "id": "a1"},
+ {"active": true, "is_visible": true, "company_name": "Databricks", "title": "Software Engineering Intern",
+  "locations": ["Mountain View, CA"], "season": "Fall 2027", "sponsorship": "Offers Sponsorship",
+  "url": "https://databricks.com/job/2", "date_posted": 1796000000, "id": "a2"},
+ {"active": false, "is_visible": true, "company_name": "Closed Co", "title": "SWE Intern",
+  "locations": ["Toronto, ON"], "season": "Summer 2027", "url": "https://x/3", "date_posted": 1796000000, "id": "a3"}
+]

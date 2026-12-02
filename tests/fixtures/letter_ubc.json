@@ -1,0 +1,18 @@
+{
+ "addr": [
+  "Hiring Team",
+  "Example Labs",
+  "Vancouver, BC"
+ ],
+ "dear": "Dear Hiring Team,",
+ "date": "November 28, 2026",
+ "re": "Re: Software Developer Co-op (Job # 100001)",
+ "paras": [
+  "I'm applying for the Software Developer Co-op position (Job # 100001) at Example Labs. Your posting describes a team that ships internal tools in TypeScript and Python and reviews every change through pull requests, which is close to how I have been working on my own projects.",
+  "This summer I was a Software Developer Intern at Acme Logistics in Vancouver, where I built a Python service that matches shipment records against carrier invoices and raised its test coverage from 40% to 85%. Before that I built ShelfScan, a FastAPI and PostgreSQL inventory app for a student book exchange. Both projects taught me to keep each piece small, rerunnable, and tested.",
+  "I work well with people who are not engineers. My manager at Acme was non-technical, so I wrote short status notes and kept approval steps simple enough for anyone on the team to use.",
+  "I am in my third year of Computer Science at UBC and am available for an 8 to 12 month co-op term starting January 2027. You can reach me at jordan.lee@example.com or through interviews@sciencecoop.ubc.ca. Thank you for your time."
+ ],
+ "mode": "ubc",
+ "out": "Lee_Jordan_CoverLetter_Sample_UBC.docx"
+}

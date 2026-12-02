@@ -1,0 +1,146 @@
+# Source of truth for the four base resumes (SWE, AIML, Data, QA). FICTIONAL example.
+#
+#   node tools/make_base_resume.js            # rebuild all four into the profile's bases_dir
+#   node tools/make_base_resume.js SWE --preview
+#
+# Regenerating OVERWRITES the base docx files, so make lasting content changes here,
+# not in Word.
+#
+# Markup inside bullets/titles: **bold**. Every claim must stay true (the honesty rules in
+# workflows/daily_hunt.md): no new tools, numbers or results.
+#
+# Tailoring (tools/build_resume.py) edits these docx files by exact text match inside
+# one Word run. The generator keeps each of these in a single run: the availability
+# line, the coursework list, and each skills list (the text after "Label: ").
+
+name: Jordan Lee
+contact:
+  - { text: "+1 604-555-0142" }
+  - { text: "jordan.lee@example.com", link: "mailto:jordan.lee@example.com" }
+  - { text: "linkedin.com/in/jordan-lee-example", link: "https://www.linkedin.com/in/jordan-lee-example/" }
+  - { text: "github.com/jordan-lee-example", link: "https://github.com/jordan-lee-example" }
+availability: "Available for a 4–12 month co-op or internship term in 2027 (January, May or September start)"
+
+education:
+  school: University of British Columbia
+  location: Vancouver, BC
+  degree: Bachelor of Science – Computer Science
+  dates: Expected May 2029
+
+spoken: "English (native), Korean (fluent)"   # added only when build_resume.py --spoken is used
+
+leadership:
+  - "**CS Peer Tutoring**: weekly drop-in help for first-year programming courses"
+  - "**Hiking Club**: trip planning and equipment coordinator (2025–2026)"
+
+# Jobs print in this order. A job's bullets come from variants.<V>.jobs.<key> when the
+# variant has them (and the bullet bank can mix them), otherwise from its own `bullets`.
+jobs:
+  acme:
+    title: Software Developer Intern
+    dates: May 2026 – Aug 2026
+    org: Acme Logistics
+    location: Vancouver, BC
+  library:
+    title: Library Assistant (part-time)
+    dates: Sep 2025 – Apr 2026
+    org: UBC Library
+    location: Vancouver, BC
+    bullets:
+      - Helped students find and borrow materials and kept the circulation records accurate during evening shifts.
+
+projects:
+  shelfscan:
+    name: ShelfScan
+    link: https://github.com/jordan-lee-example/shelfscan
+    tech: Python, FastAPI, PostgreSQL, React
+    dates: Jan 2026 – Mar 2026
+  tidecast:
+    name: TideCast
+    note: Hackathon
+    tech: Python, pandas, scikit-learn, Streamlit
+    dates: Oct 2025
+  pathfinder:
+    name: Pathfinder
+    tech: Java, JavaFX, JUnit
+    dates: Apr 2025
+
+variants:
+  SWE:
+    coursework: "Software Construction (CPSC 210), Data Structures & Algorithms (CPSC 221), Computer Systems (CPSC 213), Databases (CPSC 304)"
+    skills:
+      - [Languages, "Python, Java, TypeScript / JavaScript, SQL, C"]
+      - [Frameworks, "FastAPI, React, Flask, JavaFX, Streamlit"]
+      - [Developer Tools, "Git, GitHub Actions, Docker, pytest, JUnit, PostgreSQL"]
+      - [Platforms, "AWS (EC2, S3), Linux"]
+    jobs:
+      acme:
+        - Built a **Python** service that matches incoming shipment records against carrier invoices, replacing a weekly manual spreadsheet check.
+        - Added **pytest** unit and integration tests for the matching rules, raising coverage of the module from 40% to 85%.
+        - Moved the service's deployment to a **Docker** image built by **GitHub Actions** on every merge.
+    projects:
+      shelfscan:
+        - Built a **FastAPI** + **PostgreSQL** inventory app for a student-run book exchange, with a **React** front end for listing and searching titles.
+        - Added barcode lookup against a public book API and cached the results to stay under its rate limit.
+      pathfinder:
+        - Built a **JavaFX** campus route planner using Dijkstra's algorithm over a hand-built map graph, tested with **JUnit**.
+
+  AIML:
+    coursework: "Machine Learning (CPSC 330), Data Structures & Algorithms (CPSC 221), Statistics (STAT 251), Software Construction (CPSC 210)"
+    skills:
+      - [Languages, "Python, SQL, Java, TypeScript / JavaScript"]
+      - [ML & Data, "scikit-learn, pandas, NumPy, Jupyter, model evaluation"]
+      - [Frameworks, "FastAPI, Streamlit, React"]
+      - [Developer Tools, "Git, GitHub Actions, Docker, pytest"]
+    jobs:
+      acme:
+        - Built a **Python** service that matches incoming shipment records against carrier invoices, replacing a weekly manual spreadsheet check.
+        - Wrote matching rules with fuzzy string similarity on carrier names and addresses, and measured precision on a hand-labelled sample of 300 records.
+        - Added **pytest** unit and integration tests for the matching rules, raising coverage of the module from 40% to 85%.
+    projects:
+      tidecast:
+        - Trained a **scikit-learn** gradient-boosting model on public tide-gauge data to forecast next-day high tide, beating a seasonal baseline on a held-out year.
+        - Built a **Streamlit** dashboard that plots the forecast against observed levels.
+      shelfscan:
+        - Built a **FastAPI** + **PostgreSQL** inventory app for a student-run book exchange, with a **React** front end for listing and searching titles.
+
+  Data:
+    coursework: "Databases (CPSC 304), Machine Learning (CPSC 330), Statistics (STAT 251), Data Structures & Algorithms (CPSC 221)"
+    skills:
+      - [Languages, "Python, SQL, Java"]
+      - [Data, "pandas, NumPy, scikit-learn, PostgreSQL, data cleaning, Jupyter"]
+      - [Tools, "Git, Docker, pytest, Streamlit"]
+    jobs:
+      acme:
+        - Built a **Python** service that matches incoming shipment records against carrier invoices, replacing a weekly manual spreadsheet check.
+        - Cleaned and standardised three carriers' invoice exports with **pandas** before matching, and logged every unmatched record for review.
+        - Added **pytest** unit and integration tests for the matching rules, raising coverage of the module from 40% to 85%.
+    projects:
+      tidecast:
+        - Cleaned five years of public tide-gauge readings with **pandas**, filled short gaps, and trained a **scikit-learn** model to forecast next-day high tide.
+      shelfscan:
+        - Designed the **PostgreSQL** schema and **SQL** queries for a student-run book exchange's inventory app.
+
+  QA:
+    coursework: "Software Construction (CPSC 210), Software Engineering (CPSC 310), Data Structures & Algorithms (CPSC 221), Computer Systems (CPSC 213)"
+    skills:
+      - [Languages, "Python, Java, TypeScript / JavaScript, SQL"]
+      - [Testing, "pytest, JUnit, unit & integration testing, test fixtures, CI test gates"]
+      - [Developer Tools, "Git, GitHub Actions, Docker, PostgreSQL"]
+    jobs:
+      acme:
+        - Added **pytest** unit and integration tests for an invoice-matching service, raising coverage of the module from 40% to 85%.
+        - Built a **Python** service that matches incoming shipment records against carrier invoices, replacing a weekly manual spreadsheet check.
+        - Made **GitHub Actions** run the test suite on every pull request and block merges when it fails.
+    projects:
+      pathfinder:
+        - Wrote **JUnit** tests for a **JavaFX** campus route planner's graph and shortest-path code, including edge cases for disconnected buildings.
+      shelfscan:
+        - Built a **FastAPI** + **PostgreSQL** inventory app for a student-run book exchange, with **pytest** tests for every endpoint.
+
+# Extra approved wordings for the bullet bank (tools/bullet_bank.py), by item. Add a
+# bullet here only after the candidate approves its wording; every claim must already be
+# true per the facts above. Ids: <item>.bank.<n>, e.g. shelfscan.bank.0.
+bank:
+  shelfscan:
+    - Deployed the app on an **AWS** EC2 instance in a **Docker** container, with book cover images stored in S3.

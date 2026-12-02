@@ -1,0 +1,117 @@
+# Daily hunt hard-filter config (tools/hunt_filter.py). Everything here is a
+# deterministic pre-filter; the agent makes the final apply/skip call on what passes.
+# Matching is case-insensitive. Patterns are Python regexes.
+
+# A title must match one of these to count as an internship / co-op...
+student_title: '\b(intern|interns|internship|co-?op|coop|work[- ]term|student|placement)\b'
+
+# ...and one of these to count as a technical role for a CS major.
+tech_title:
+  - '\bsoftware\b'
+  - '\bdevelop(er|ment)\b'
+  - '\bengineer(ing)?\b'
+  - '\bprogramm(er|ing)\b'
+  - '\bdata\b'
+  - '\banalytics?\b'
+  - '\b(machine learning|ml|ai|artificial intelligence|deep learning|nlp|computer vision|llm)\b'
+  - '\bquant(itative)?\b'
+  - '\b(trading|trader)\b'
+  - '\bresearch\b'
+  - '\b(devops|sre|site reliability|infrastructure|platform|cloud|systems?)\b'
+  - '\b(backend|back-end|frontend|front-end|full[- ]?stack|mobile|ios|android|web)\b'
+  - '\b(security|cyber)\b'
+  - '\b(qa|quality assurance|test|sdet|automation)\b'
+  - '\b(firmware|embedded)\b'
+  - '\b(computer science|cs|technical|technology|it)\b'
+  - '\b(product manag(er|ement)|technical program)\b'
+  - '\bbusiness intelligence|bi\b'
+
+# Titles that are clearly not for a 3rd-year CS undergrad.
+reject_title:
+  - '\b(ph\.?d|doctoral|mba|master''?s|postdoc|post-doctoral)\b'
+  - '\bresearch scientist\b'   # big-tech "Research Scientist Intern" = PhD track
+  - '\b(mechanical|civil|chemical|structural|petroleum|mining|geotechnical|environmental|biomedical|process)\s+engineer'
+  - '\b(marketing|sales|recruit(er|ing)|human resources|hr|legal|accounting|audit|tax|communications|public relations|graphic design|copywrit)'
+  - '\b(senior|staff|principal|director|manager,|lead)\b'
+
+# Past terms: postings that only mention these (and no 2027) are skipped.
+past_terms: '\b(winter|spring|summer|fall|autumn)\s*(of\s*)?2026\b|\b2026\s*(summer|fall|internship)'
+current_terms: '\b(2027|2028)\b'
+
+# Hard eligibility rejects (checked against title + JD, per sentence).
+# Citizenship / PR / clearance / U.S.-person (ITAR, export control): rejected anywhere unless the sentence says "prefer".
+citizenship_required: '\b(citizens?(hip)?|permanent residen(ts?|ce|cy)|security clearance|secret clearance|ts/sci|green card|u\.?s\.? persons?|canadian prs?|prs? (of|in) canada|citizens? ?(or|and|/|&) ?prs?)\b'
+requirement_words: '\b(must|required|requires|require|only|eligible|need to be|has to be|mandatory|open (only )?to|restricted to|limited to|reserved for)\b'
+# A citizenship sentence that also welcomes international students / permit holders is not a block.
+citizenship_exceptions: '\b(prefer\w*|international (students?|applicants?)|permits?|legally (eligible|entitled|authori[sz]ed) to work in canada|open to all)\b'
+# ITAR / export-control access: means U.S. person only, when stated as a requirement.
+# "Experience with ITAR compliance" is a skill line and passes. So do hedged or licence-dependent
+# lines ("may require access to…", "contingent upon being eligible to access…"): an export
+# licence can cover a non-U.S. person, so the agent reads those.
+export_control: '\b(itar|export administration regulations|export[- ]controll?ed|export control (laws?|regulations))\b'
+export_control_skill: '\b(experience|familiar\w*|knowledge|understanding|exposure|may|might|could|contingent|licen[cs]es?|nationals of|country groups?)\b'
+# SCOPE's own "Citizenship Requirement:" field. Any value naming citizens / PRs /
+# refugees blocks, with or without a requirement word ("N/A", "None", "Open to all" pass).
+citizenship_field: '\bcitizenship requirements?\s*:\s*([^\n.]*)'
+citizenship_field_blocks: '\b(citizens?|permanent residen\w*|prs?|refugees?)\b'
+# Wage-subsidy programs that only fund Canadian citizens / PRs / refugees.
+# International students can't be hired under them. Hedged mentions ("may be eligible") pass.
+subsidy_programs: '\b(student work placement( program(me)?)?|swpp|canada summer jobs|digibc|science horizons|youth employment (and skills )?(strategy|program)|yess|irap youth)\b'
+subsidy_hedges: '\b(may|might|could|if eligible|where eligible|if applicable)\b'
+
+# No-sponsorship lines only matter outside Canada / HK (a co-op work permit covers Canada).
+no_sponsorship:
+  - '\b(not|unable to|cannot|can''t|will not|won''t|does not|do not|no)\b[^.]{0,40}\bsponsor'
+  - '\bwithout\b[^.]{0,40}\bsponsorship\b'
+  - 'sponsorship[^.]{0,30}\b(not available|unavailable|not offered|not provided)\b'
+  - 'does not offer sponsorship'
+  - 'u\.?s\.? citizenship is required'
+sponsorship_offered:
+  - '\b(visa|immigration|work authori[sz]ation)\s+sponsorship\s+(is\s+)?(available|offered|provided)\b'
+  - '\b(will|can|we)\s+(provide\s+|offer\s+)?sponsor'
+  - 'offers sponsorship'
+  - '\bcpt\b|\bj-1\b'
+  # Overseas phrasing (Japan, Singapore, Australia, ...). Hedged forms are left to the agent.
+  - '\bvisa (support|assistance|sponsorship)\b[^.]{0,40}\b(provided|available|offered|included)\b'
+  - '\b(provide|offer|include|arrange)s?\b[^.]{0,30}\b(visa|work permit) (support|assistance|sponsorship|application)\b'
+  - '\b(we|will|can)\b[^.]{0,20}\b(sponsor|support|arrange|assist with)\b[^.]{0,20}\b(your |the )?(work )?(visa|work permit)\b'
+  - '\brelocation (and|&) visa\b|\bvisa (and|&) relocation (support|assistance)\b'
+  - '\bcertificate of eligibility\b|\bdesignated activities\b|\binternship visa\b'
+  - '\bworking holiday\b[^.]{0,30}\b(welcome|accepted|eligible|holders?)\b'
+  - '\b(open to|welcome) international (students|applicants)\b'
+
+# Location -> region. First matching region per location part wins; the best
+# region across all parts of a multi-location posting is kept.
+regions:
+  vancouver: '\b(vancouver(?!,? ?(wa|washington)\b)|burnaby|richmond,? (bc|british columbia|canada)|surrey|coquitlam|port coquitlam|port moody|north vancouver|west vancouver|new westminster|langley|delta,? bc|bowen island|maple ridge|pitt meadows|white rock|squamish|victoria,? bc)\b'
+  toronto: '\b(toronto|mississauga|markham|north york|vaughan|richmond hill|gta)\b'
+  canada_remote: '(remote[^;]{0,25}canada|canada[^;]{0,25}remote)'
+  canada_other: '\b(canada|ontario|british columbia|alberta|quebec|québec|manitoba|nova scotia|saskatchewan|waterloo|kitchener|ottawa|montr[eé]al|calgary|edmonton|winnipeg|halifax|qu[eé]bec city|, ?(on|bc|ab|qc|mb|ns|sk))\b'
+  hk: '\b(hong kong|hk|kowloon|quarry bay|central, hk)\b'
+  us: '\b(united states|usa|u\.s\.|us-remote|remote[- ]us|new york|nyc|san francisco|sf bay|seattle|boston|chicago|austin|los angeles|bay area|menlo park|mountain view|palo alto|sunnyvale|cupertino|redmond|bellevue|, ?(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy|dc))\b'
+  # After `us` so 'Dublin, CA' / 'Cambridge, MA' stay US; after canada_other so 'London, ON' stays Canada.
+  europe: '\b(united kingdom|england|scotland|wales|uk|gbr|great britain|ireland|irl|germany|deu|france|fra|netherlands|nld|belgium|switzerland|che|austria|spain|esp|portugal|italy|ita|poland|pol|czechia|czech republic|slovakia|hungary|romania|rou|bulgaria|serbia|croatia|greece|denmark|sweden|norway|finland|fin|estonia|latvia|lithuania|luxembourg|lux|london|dublin|cork|galway|waterford|leixlip|berlin|munich|m[uü]nchen|frankfurt|hamburg|stuttgart|aachen|dresden|ehningen|paris|grenoble|amsterdam|schiphol|brussels|z[uü]rich|geneva|basel|lausanne|madrid|barcelona|zaragoza|lisbon|milan|turin|rome|warsaw|krak[oó]w|gdansk|wroclaw|prague|brno|bratislava|bucharest|iasi|timisoara|belgrade|copenhagen|aarhus|stockholm|oslo|helsinki|tampere|vilnius|vienna|budapest|athens|tallinn|riga|edinburgh|manchester|bristol|cambridge,? (uk|england|gbr)|reading,? (uk|united kingdom)|oxford,? (uk|england))\b'
+  # After us / canada_other / hk so 'Sydney, NS', 'Perth, ON', 'Melbourne, FL' and 'Hong Kong' keep their regions.
+  asia_pacific: '(日本|東京|大阪|京都|福岡|名古屋|横浜)|\b(japan|tokyo|osaka|kyoto|yokohama|fukuoka|nagoya|sapporo|sendai|kobe|south korea|korea|seoul|pangyo|busan|taiwan|taipei|hsinchu|singapore|malaysia|kuala lumpur|penang|thailand|bangkok|vietnam|ho chi minh|hanoi|philippines|manila|indonesia|jakarta|india|bengaluru|bangalore|hyderabad|pune|mumbai|chennai|delhi|gurugram|gurgaon|noida|china|shanghai|beijing|shenzhen|hangzhou|guangzhou|macau|australia|sydney|melbourne|brisbane|perth|adelaide|canberra|new zealand|auckland|wellington|christchurch)\b'
+  remote_unspecified: '\bremote\b'
+
+# Preference order (best first). Used to pick one region for multi-location postings.
+region_order: [vancouver, toronto, canada_remote, canada_other, hk, us, europe, asia_pacific, remote_unspecified, other]
+
+# Region -> which company tiers are allowed (tiers come from config/companies.yaml).
+#   any        = any company, including ones not in companies.yaml
+#   top        = tier top only
+#   top_or_sponsored_known = tier top, or tier known/local with an explicit sponsorship line
+# SCOPE (UBC Science Co-op) rows skip the tier part of every rule: an employer posting there is
+# recruiting UBC co-op students and was vetted by the co-op office. Eligibility checks still apply.
+rules:
+  vancouver: any
+  toronto: any
+  canada_remote: any
+  canada_other: [top, known, local]
+  hk: [top, known]
+  us: top_or_sponsored_known
+  europe: top_or_sponsored_known
+  asia_pacific: top_or_sponsored_known
+  remote_unspecified: top_or_sponsored_known
+  other: top_or_sponsored_known

@@ -1,0 +1,21 @@
+# Settings for this candidate's generated files (see tools/candidate_profile.py).
+# Name, email and phone come from resume_content.yaml (name, contact).
+# This is a FICTIONAL example: copy profile.example/ to profile/ and replace everything.
+
+# Prefix of every generated file: <stem>_Resume_SWE.pdf, <stem>_CoverLetter_Acme.pdf
+file_stem: Lee_Jordan
+
+# Contact line under the name on cover letters (resumes use resume_content.yaml contact).
+letter_contact: "(+1) 604 555 0142  •  jordan.lee@example.com  •  linkedin.com/in/jordan-lee-example  •  github.com/jordan-lee-example"
+
+# Folder holding Resume_Base_SWE/AIML/Data/QA.docx (relative paths are inside this profile).
+# Build them with: node tools/make_base_resume.js --preview
+bases_dir: bases
+
+# Notion tracker data source for the daily hunt (optional; leave empty to skip Notion).
+notion_data_source: ""
+
+# Optional footer image on the base resumes (relative to this profile), e.g. a co-op
+# program footer, sized with footer_size: [width, height] in pixels. Omit for none.
+# footer: assets/footer.png
+# footer_size: [307, 36]

@@ -1,0 +1,1425 @@
+# Tier-2 companies, scraped directly from their ATS boards.
+# Populated 2026-11-28. Every greenhouse/lever/ashby board_token was verified with a live call
+# returning HTTP 200 and a jobs list; workday entries were verified via the CXS jobs endpoint.
+# custom entries are not scraped automatically; careers_url is for manual / future scrapers.
+#
+# Schema per entry:
+#   name: display name (used as `company` in DB)
+#   tier: top | known | local
+#     top   = widely recognised and known to sponsor / hire international interns (FAANG-tier, top quant, top AI labs)
+#     known = widely recognised
+#     local = Vancouver / Toronto company of any size (other Canadian cities and HK need `known`+)
+#   ats_type: greenhouse | lever | ashby | workday | custom
+#   board_token: greenhouse/lever/ashby board slug
+#       greenhouse => https://boards-api.greenhouse.io/v1/boards/{token}/jobs
+#       lever      => https://api.lever.co/v0/postings/{token}?mode=json
+#       ashby      => https://api.ashbyhq.com/posting-api/job-board/{token}
+#   careers_url: full URL — required for workday/custom; informational for greenhouse/lever/ashby
+#   workday_tenant: workday-only host (e.g. "td.wd3.myworkdayjobs.com"; CXS company id = first label)
+#   workday_site: workday-only site path (e.g. "External")
+#   aliases: optional other names the company appears under (used for tier lookup)
+#   tags: free-form list (quant, bank, big-tech, crypto, ai-lab, local, vancouver, toronto, hk, remote, ...)
+
+companies:
+  - name: "Shopify"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.shopify.com/careers"
+    tags: [local, toronto, big-tech]
+  - name: "Wealthsimple"
+    tier: local
+    ats_type: ashby
+    board_token: "wealthsimple"
+    careers_url: "https://jobs.ashbyhq.com/wealthsimple"
+    tags: [local, toronto, fintech]
+  - name: "Clio"
+    tier: local
+    ats_type: custom
+    careers_url: "https://www.clio.com/about/careers/"
+    tags: [local, vancouver]
+  - name: "Faire"
+    tier: known
+    ats_type: greenhouse
+    board_token: "faire"
+    careers_url: "https://job-boards.greenhouse.io/faire"
+    tags: [local, toronto]
+  - name: "Cohere"
+    tier: known
+    ats_type: ashby
+    board_token: "cohere"
+    careers_url: "https://jobs.ashbyhq.com/cohere"
+    tags: [local, toronto, ai-lab]
+  - name: "Ada"
+    tier: local
+    ats_type: greenhouse
+    board_token: "ada18"
+    careers_url: "https://job-boards.greenhouse.io/ada18"
+    tags: [local, toronto, ai]
+  - name: "Thinkific"
+    tier: local
+    ats_type: ashby
+    board_token: "thinkific"
+    careers_url: "https://jobs.ashbyhq.com/thinkific"
+    tags: [local, vancouver]
+  - name: "Hootsuite"
+    tier: local
+    ats_type: greenhouse
+    board_token: "hootsuite"
+    careers_url: "https://job-boards.greenhouse.io/hootsuite"
+    tags: [local, vancouver]
+  - name: "Klue"
+    tier: local
+    ats_type: ashby
+    board_token: "klue"
+    careers_url: "https://jobs.ashbyhq.com/klue"
+    tags: [local, vancouver]
+  - name: "Visier"
+    tier: local
+    ats_type: ashby
+    board_token: "visier"
+    careers_url: "https://jobs.ashbyhq.com/visier"
+    tags: [local, vancouver]
+  - name: "Trulioo"
+    tier: local
+    ats_type: ashby
+    board_token: "trulioo"
+    careers_url: "https://jobs.ashbyhq.com/trulioo"
+    tags: [local, vancouver]
+  - name: "Jane App"
+    tier: local
+    ats_type: ashby
+    board_token: "jane"
+    careers_url: "https://jobs.ashbyhq.com/jane"
+    aliases: ["Jane Software"]
+    tags: [local, vancouver, health]
+  - name: "Later"
+    tier: local
+    ats_type: greenhouse
+    board_token: "later"
+    careers_url: "https://job-boards.greenhouse.io/later"
+    tags: [local, vancouver]
+  - name: "Unbounce"
+    tier: local
+    ats_type: greenhouse
+    board_token: "unbounce"
+    careers_url: "https://job-boards.greenhouse.io/unbounce"
+    tags: [local, vancouver]
+  - name: "Procurify"
+    tier: local
+    ats_type: ashby
+    board_token: "procurify"
+    careers_url: "https://jobs.ashbyhq.com/procurify"
+    tags: [local, vancouver]
+  - name: "Dialpad"
+    tier: local
+    ats_type: greenhouse
+    board_token: "dialpad"
+    careers_url: "https://job-boards.greenhouse.io/dialpad"
+    tags: [local, vancouver]
+  - name: "1Password"
+    tier: known
+    ats_type: ashby
+    board_token: "1password"
+    careers_url: "https://jobs.ashbyhq.com/1password"
+    tags: [local, toronto, security]
+  - name: "Wave Financial"
+    tier: local
+    ats_type: lever
+    board_token: "waveapps"
+    careers_url: "https://jobs.lever.co/waveapps"
+    aliases: ["Wave"]
+    tags: [local, toronto, fintech]
+  - name: "KOHO"
+    tier: local
+    ats_type: ashby
+    board_token: "koho"
+    careers_url: "https://jobs.ashbyhq.com/koho"
+    aliases: ["KOHO Financial"]
+    tags: [local, toronto, fintech]
+  - name: "PointClickCare"
+    tier: local
+    ats_type: lever
+    board_token: "pointclickcare"
+    careers_url: "https://jobs.lever.co/pointclickcare"
+    tags: [local, toronto, health]
+  - name: "Lightspeed"
+    tier: known
+    ats_type: ashby
+    board_token: "lightspeedhq"
+    careers_url: "https://jobs.ashbyhq.com/lightspeedhq"
+    aliases: ["Lightspeed Commerce"]
+    tags: [canada]
+  - name: "Waabi"
+    tier: local
+    ats_type: lever
+    board_token: "waabi"
+    careers_url: "https://jobs.lever.co/waabi"
+    tags: [local, toronto, ai, autonomy]
+  - name: "Tenstorrent"
+    tier: known
+    ats_type: greenhouse
+    board_token: "tenstorrent"
+    careers_url: "https://job-boards.greenhouse.io/tenstorrent"
+    tags: [local, toronto, hardware, ai]
+  - name: "Wattpad"
+    tier: local
+    ats_type: lever
+    board_token: "wattpad"
+    careers_url: "https://jobs.lever.co/wattpad"
+    tags: [local, toronto]
+  - name: "Float"
+    tier: local
+    ats_type: ashby
+    board_token: "float"
+    careers_url: "https://jobs.ashbyhq.com/float"
+    tags: [local, toronto, fintech]
+  - name: "Maple"
+    tier: local
+    ats_type: lever
+    board_token: "getmaple"
+    careers_url: "https://jobs.lever.co/getmaple"
+    tags: [local, toronto, health]
+  - name: "Top Hat"
+    tier: local
+    ats_type: ashby
+    board_token: "top-hat"
+    careers_url: "https://jobs.ashbyhq.com/top-hat"
+    tags: [local, toronto, edtech]
+  - name: "League"
+    tier: local
+    ats_type: greenhouse
+    board_token: "leagueinc"
+    careers_url: "https://job-boards.greenhouse.io/leagueinc"
+    tags: [local, toronto, health]
+  - name: "Tailscale"
+    tier: local
+    ats_type: greenhouse
+    board_token: "tailscale"
+    careers_url: "https://job-boards.greenhouse.io/tailscale"
+    tags: [local, toronto, remote, devtools]
+  - name: "Hopper"
+    tier: known
+    ats_type: ashby
+    board_token: "hopper"
+    careers_url: "https://jobs.ashbyhq.com/hopper"
+    tags: [canada]
+  - name: "Arctic Wolf"
+    tier: known
+    ats_type: workday
+    workday_tenant: "arcticwolf.wd1.myworkdayjobs.com"
+    workday_site: "External"
+    careers_url: "https://arcticwolf.wd1.myworkdayjobs.com/External"
+    tags: [canada, security]
+  - name: "Kinaxis"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.kinaxis.com/en/careers"
+    tags: [canada]
+  - name: "Geotab"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.geotab.com/careers/"
+    tags: [canada]
+  - name: "D-Wave"
+    tier: local
+    ats_type: custom
+    careers_url: "https://www.dwavequantum.com/company/careers/"
+    tags: [local, vancouver, quantum]
+  - name: "Xanadu"
+    tier: local
+    ats_type: custom
+    careers_url: "https://www.xanadu.ai/careers"
+    tags: [local, toronto, quantum]
+  - name: "Electronic Arts"
+    tier: known
+    ats_type: custom
+    careers_url: "https://jobs.ea.com"
+    aliases: ["EA"]
+    tags: [vancouver, gaming]
+  - name: "Amazon"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.amazon.jobs/en/teams/internships-for-students"
+    aliases: ["Amazon Web Services", "AWS"]
+    tags: [big-tech, vancouver, toronto]
+  - name: "Microsoft"
+    tier: top
+    ats_type: custom
+    careers_url: "https://jobs.careers.microsoft.com/global/en/search?et=Internship"
+    tags: [big-tech, vancouver]
+  - name: "SAP"
+    tier: known
+    ats_type: custom
+    careers_url: "https://jobs.sap.com"
+    tags: [big-tech, vancouver]
+  - name: "RBC"
+    tier: known
+    ats_type: custom
+    careers_url: "https://jobs.rbc.com/ca/en"
+    aliases: ["Royal Bank of Canada", "RBC Capital Markets"]
+    tags: [bank, toronto]
+  - name: "TD Bank"
+    tier: known
+    ats_type: workday
+    workday_tenant: "td.wd3.myworkdayjobs.com"
+    workday_site: "TD_Bank_Careers"
+    careers_url: "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers"
+    aliases: ["TD", "TD Securities"]
+    tags: [bank, toronto]
+  - name: "BMO"
+    tier: known
+    ats_type: workday
+    workday_tenant: "bmo.wd3.myworkdayjobs.com"
+    workday_site: "External"
+    careers_url: "https://bmo.wd3.myworkdayjobs.com/External"
+    aliases: ["Bank of Montreal", "BMO Capital Markets"]
+    tags: [bank, toronto]
+  - name: "CIBC"
+    tier: known
+    ats_type: workday
+    workday_tenant: "cibc.wd3.myworkdayjobs.com"
+    workday_site: "search"
+    careers_url: "https://cibc.wd3.myworkdayjobs.com/search"
+    aliases: ["CIBC Capital Markets"]
+    tags: [bank, toronto]
+  - name: "Scotiabank"
+    tier: known
+    ats_type: custom
+    careers_url: "https://jobs.scotiabank.com"
+    aliases: ["Bank of Nova Scotia"]
+    tags: [bank, toronto]
+  - name: "Google"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.google.com/about/careers/applications/jobs/results/?employment_type=INTERN"
+    aliases: ["Alphabet"]
+    tags: [big-tech, toronto]
+  - name: "Meta"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.metacareers.com/jobs?roles[0]=Internship"
+    aliases: ["Facebook"]
+    tags: [big-tech, toronto]
+  - name: "Apple"
+    tier: top
+    ats_type: custom
+    careers_url: "https://jobs.apple.com/en-us/search?team=internships-STDNT-INTRN"
+    tags: [big-tech, vancouver]
+  - name: "NVIDIA"
+    tier: top
+    ats_type: workday
+    workday_tenant: "nvidia.wd5.myworkdayjobs.com"
+    workday_site: "NVIDIAExternalCareerSite"
+    careers_url: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
+    tags: [big-tech, hardware, ai, toronto]
+  - name: "Netflix"
+    tier: top
+    ats_type: custom
+    careers_url: "https://explore.jobs.netflix.net/careers"
+    tags: [big-tech]
+  - name: "Uber"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.uber.com/us/en/careers/list/"
+    tags: [big-tech, toronto]
+  - name: "Salesforce"
+    tier: known
+    ats_type: custom
+    careers_url: "https://careers.salesforce.com/en/jobs/"
+    tags: [big-tech, vancouver, toronto]
+  - name: "Intel"
+    tier: known
+    ats_type: workday
+    workday_tenant: "intel.wd1.myworkdayjobs.com"
+    workday_site: "External"
+    careers_url: "https://intel.wd1.myworkdayjobs.com/External"
+    tags: [big-tech, hardware, toronto]
+  - name: "AMD"
+    tier: known
+    ats_type: custom
+    careers_url: "https://careers.amd.com/careers-home/jobs"
+    tags: [big-tech, hardware, toronto]
+  - name: "Adobe"
+    tier: known
+    ats_type: workday
+    workday_tenant: "adobe.wd5.myworkdayjobs.com"
+    workday_site: "external_experienced"
+    careers_url: "https://adobe.wd5.myworkdayjobs.com/external_experienced"
+    tags: [big-tech, toronto]
+  - name: "Workday"
+    tier: known
+    ats_type: workday
+    workday_tenant: "workday.wd5.myworkdayjobs.com"
+    workday_site: "Workday"
+    careers_url: "https://workday.wd5.myworkdayjobs.com/Workday"
+    tags: [big-tech, vancouver, toronto]
+  - name: "Atlassian"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.atlassian.com/company/careers/all-jobs"
+    tags: [big-tech]
+  - name: "Bloomberg"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.bloomberg.com/company/early-careers/"
+    tags: [big-tech, fintech]
+  - name: "Tesla"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.tesla.com/careers/search/?type=3"
+    tags: [big-tech, autonomy]
+  - name: "ByteDance"
+    tier: known
+    ats_type: custom
+    careers_url: "https://jobs.bytedance.com/en/position?type=3"
+    aliases: ["TikTok"]
+    tags: [big-tech, hk]
+  - name: "Stripe"
+    tier: top
+    ats_type: greenhouse
+    board_token: "stripe"
+    careers_url: "https://job-boards.greenhouse.io/stripe"
+    tags: [big-tech, fintech, toronto]
+  - name: "Databricks"
+    tier: top
+    ats_type: greenhouse
+    board_token: "databricks"
+    careers_url: "https://job-boards.greenhouse.io/databricks"
+    tags: [big-tech, ai, vancouver]
+  - name: "Figma"
+    tier: known
+    ats_type: greenhouse
+    board_token: "figma"
+    careers_url: "https://job-boards.greenhouse.io/figma"
+    tags: [big-tech]
+  - name: "Airbnb"
+    tier: top
+    ats_type: greenhouse
+    board_token: "airbnb"
+    careers_url: "https://job-boards.greenhouse.io/airbnb"
+    tags: [big-tech]
+  - name: "Pinterest"
+    tier: known
+    ats_type: greenhouse
+    board_token: "pinterest"
+    careers_url: "https://job-boards.greenhouse.io/pinterest"
+    tags: [big-tech, toronto]
+  - name: "Lyft"
+    tier: known
+    ats_type: greenhouse
+    board_token: "lyft"
+    careers_url: "https://job-boards.greenhouse.io/lyft"
+    tags: [big-tech, toronto]
+  - name: "Dropbox"
+    tier: known
+    ats_type: greenhouse
+    board_token: "dropbox"
+    careers_url: "https://job-boards.greenhouse.io/dropbox"
+    tags: [big-tech, remote]
+  - name: "Robinhood"
+    tier: known
+    ats_type: greenhouse
+    board_token: "robinhood"
+    careers_url: "https://job-boards.greenhouse.io/robinhood"
+    tags: [fintech, toronto]
+  - name: "Coinbase"
+    tier: known
+    ats_type: greenhouse
+    board_token: "coinbase"
+    careers_url: "https://job-boards.greenhouse.io/coinbase"
+    tags: [crypto, fintech, remote]
+  - name: "Cloudflare"
+    tier: top
+    ats_type: greenhouse
+    board_token: "cloudflare"
+    careers_url: "https://job-boards.greenhouse.io/cloudflare"
+    tags: [big-tech]
+  - name: "Datadog"
+    tier: top
+    ats_type: greenhouse
+    board_token: "datadog"
+    careers_url: "https://job-boards.greenhouse.io/datadog"
+    tags: [big-tech]
+  - name: "MongoDB"
+    tier: known
+    ats_type: greenhouse
+    board_token: "mongodb"
+    careers_url: "https://job-boards.greenhouse.io/mongodb"
+    tags: [big-tech, toronto]
+  - name: "Twilio"
+    tier: known
+    ats_type: greenhouse
+    board_token: "twilio"
+    careers_url: "https://job-boards.greenhouse.io/twilio"
+    tags: [big-tech]
+  - name: "Reddit"
+    tier: known
+    ats_type: greenhouse
+    board_token: "reddit"
+    careers_url: "https://job-boards.greenhouse.io/reddit"
+    tags: [big-tech, toronto]
+  - name: "Discord"
+    tier: known
+    ats_type: greenhouse
+    board_token: "discord"
+    careers_url: "https://job-boards.greenhouse.io/discord"
+    tags: [big-tech]
+  - name: "Roblox"
+    tier: top
+    ats_type: greenhouse
+    board_token: "roblox"
+    careers_url: "https://job-boards.greenhouse.io/roblox"
+    tags: [big-tech, gaming]
+  - name: "Instacart"
+    tier: known
+    ats_type: greenhouse
+    board_token: "instacart"
+    careers_url: "https://job-boards.greenhouse.io/instacart"
+    tags: [big-tech, toronto]
+  - name: "Snowflake"
+    tier: known
+    ats_type: ashby
+    board_token: "snowflake"
+    careers_url: "https://jobs.ashbyhq.com/snowflake"
+    tags: [big-tech, toronto]
+  - name: "Palantir"
+    tier: top
+    ats_type: lever
+    board_token: "palantir"
+    careers_url: "https://jobs.lever.co/palantir"
+    tags: [big-tech]
+  - name: "Plaid"
+    tier: known
+    ats_type: ashby
+    board_token: "plaid"
+    careers_url: "https://jobs.ashbyhq.com/plaid"
+    tags: [fintech]
+  - name: "Ramp"
+    tier: known
+    ats_type: ashby
+    board_token: "ramp"
+    careers_url: "https://jobs.ashbyhq.com/ramp"
+    tags: [fintech]
+  - name: "Brex"
+    tier: known
+    ats_type: greenhouse
+    board_token: "brex"
+    careers_url: "https://job-boards.greenhouse.io/brex"
+    tags: [fintech, vancouver]
+  - name: "Notion"
+    tier: known
+    ats_type: ashby
+    board_token: "notion"
+    careers_url: "https://jobs.ashbyhq.com/notion"
+    tags: [big-tech]
+  - name: "Samsara"
+    tier: known
+    ats_type: greenhouse
+    board_token: "samsara"
+    careers_url: "https://job-boards.greenhouse.io/samsara"
+    tags: [big-tech, toronto]
+  - name: "Asana"
+    tier: known
+    ats_type: greenhouse
+    board_token: "asana"
+    careers_url: "https://job-boards.greenhouse.io/asana"
+    tags: [big-tech, vancouver]
+  - name: "Okta"
+    tier: known
+    ats_type: greenhouse
+    board_token: "okta"
+    careers_url: "https://job-boards.greenhouse.io/okta"
+    tags: [security, toronto]
+  - name: "Affirm"
+    tier: known
+    ats_type: greenhouse
+    board_token: "affirm"
+    careers_url: "https://job-boards.greenhouse.io/affirm"
+    tags: [fintech, remote]
+  - name: "DoorDash"
+    tier: known
+    ats_type: greenhouse
+    board_token: "doordashusa"
+    careers_url: "https://job-boards.greenhouse.io/doordashusa"
+    tags: [big-tech, toronto]
+  - name: "Spotify"
+    tier: known
+    ats_type: lever
+    board_token: "spotify"
+    careers_url: "https://jobs.lever.co/spotify"
+    tags: [big-tech, toronto]
+  - name: "Block"
+    tier: known
+    ats_type: greenhouse
+    board_token: "block"
+    careers_url: "https://job-boards.greenhouse.io/block"
+    aliases: ["Square", "Cash App"]
+    tags: [fintech, toronto]
+  - name: "Toast"
+    tier: known
+    ats_type: greenhouse
+    board_token: "toast"
+    careers_url: "https://job-boards.greenhouse.io/toast"
+    tags: [fintech]
+  - name: "Duolingo"
+    tier: known
+    ats_type: greenhouse
+    board_token: "duolingo"
+    careers_url: "https://job-boards.greenhouse.io/duolingo"
+    tags: [big-tech]
+  - name: "GitLab"
+    tier: known
+    ats_type: greenhouse
+    board_token: "gitlab"
+    careers_url: "https://job-boards.greenhouse.io/gitlab"
+    tags: [devtools, remote]
+  - name: "Elastic"
+    tier: known
+    ats_type: greenhouse
+    board_token: "elastic"
+    careers_url: "https://job-boards.greenhouse.io/elastic"
+    tags: [devtools, remote]
+  - name: "Grafana Labs"
+    tier: known
+    ats_type: greenhouse
+    board_token: "grafanalabs"
+    careers_url: "https://job-boards.greenhouse.io/grafanalabs"
+    tags: [devtools, remote]
+  - name: "Vercel"
+    tier: known
+    ats_type: greenhouse
+    board_token: "vercel"
+    careers_url: "https://job-boards.greenhouse.io/vercel"
+    tags: [devtools]
+  - name: "Wiz"
+    tier: known
+    ats_type: greenhouse
+    board_token: "wizinc"
+    careers_url: "https://job-boards.greenhouse.io/wizinc"
+    tags: [security]
+  - name: "Mercury"
+    tier: known
+    ats_type: greenhouse
+    board_token: "mercury"
+    careers_url: "https://job-boards.greenhouse.io/mercury"
+    tags: [fintech, remote]
+  - name: "Waymo"
+    tier: top
+    ats_type: greenhouse
+    board_token: "waymo"
+    careers_url: "https://job-boards.greenhouse.io/waymo"
+    tags: [autonomy, big-tech]
+  - name: "Zoox"
+    tier: known
+    ats_type: lever
+    board_token: "zoox"
+    careers_url: "https://jobs.lever.co/zoox"
+    tags: [autonomy]
+  - name: "Nuro"
+    tier: known
+    ats_type: greenhouse
+    board_token: "nuro"
+    careers_url: "https://job-boards.greenhouse.io/nuro"
+    tags: [autonomy]
+  - name: "Applied Intuition"
+    tier: known
+    ats_type: ashby
+    board_token: "applied"
+    careers_url: "https://jobs.ashbyhq.com/applied"
+    tags: [autonomy]
+  - name: "Anduril"
+    tier: known
+    ats_type: greenhouse
+    board_token: "andurilindustries"
+    careers_url: "https://job-boards.greenhouse.io/andurilindustries"
+    tags: [defense]
+  - name: "SpaceX"
+    tier: known
+    ats_type: greenhouse
+    board_token: "spacex"
+    careers_url: "https://job-boards.greenhouse.io/spacex"
+    tags: [aerospace]
+  - name: "Epic Games"
+    tier: known
+    ats_type: greenhouse
+    board_token: "epicgames"
+    careers_url: "https://job-boards.greenhouse.io/epicgames"
+    tags: [gaming]
+  - name: "Riot Games"
+    tier: known
+    ats_type: greenhouse
+    board_token: "riotgames"
+    careers_url: "https://job-boards.greenhouse.io/riotgames"
+    tags: [gaming]
+  - name: "Twitch"
+    tier: known
+    ats_type: greenhouse
+    board_token: "twitch"
+    careers_url: "https://job-boards.greenhouse.io/twitch"
+    tags: [big-tech]
+  - name: "Verkada"
+    tier: known
+    ats_type: greenhouse
+    board_token: "verkada"
+    careers_url: "https://job-boards.greenhouse.io/verkada"
+    tags: [hardware, security]
+  - name: "Benchling"
+    tier: known
+    ats_type: ashby
+    board_token: "benchling"
+    careers_url: "https://jobs.ashbyhq.com/benchling"
+    tags: [biotech]
+  - name: "Anthropic"
+    tier: top
+    ats_type: greenhouse
+    board_token: "anthropic"
+    careers_url: "https://job-boards.greenhouse.io/anthropic"
+    tags: [ai-lab]
+  - name: "OpenAI"
+    tier: top
+    ats_type: ashby
+    board_token: "openai"
+    careers_url: "https://jobs.ashbyhq.com/openai"
+    tags: [ai-lab]
+  # xAI's Greenhouse board was removed (404 since 2026-12-01); x.ai/careers now redirects to
+  # SpaceX, and xAI roles are posted on SpaceX's board ("spacex", scraped below) under SpaceX's name.
+  - name: "xAI"
+    tier: top
+    ats_type: custom
+    careers_url: "https://x.ai/careers"
+    tags: [ai-lab, tier-only]
+  - name: "Scale AI"
+    tier: known
+    ats_type: greenhouse
+    board_token: "scaleai"
+    careers_url: "https://job-boards.greenhouse.io/scaleai"
+    aliases: ["Scale"]
+    tags: [ai]
+  - name: "Perplexity"
+    tier: known
+    ats_type: ashby
+    board_token: "perplexity"
+    careers_url: "https://jobs.ashbyhq.com/perplexity"
+    tags: [ai-lab]
+  - name: "Character.AI"
+    tier: known
+    ats_type: ashby
+    board_token: "character"
+    careers_url: "https://jobs.ashbyhq.com/character"
+    aliases: ["Character AI"]
+    tags: [ai-lab]
+  # Cursor's Ashby board was removed (404 since 2026-12-01); cursor.com/careers is its own
+  # JavaScript page with no internships when checked.
+  - name: "Cursor"
+    tier: known
+    ats_type: custom
+    careers_url: "https://cursor.com/careers"
+    aliases: ["Anysphere"]
+    tags: [ai, devtools]
+  - name: "Harvey"
+    tier: known
+    ats_type: ashby
+    board_token: "harvey"
+    careers_url: "https://jobs.ashbyhq.com/harvey"
+    tags: [ai, toronto]
+  - name: "ElevenLabs"
+    tier: known
+    ats_type: ashby
+    board_token: "elevenlabs"
+    careers_url: "https://jobs.ashbyhq.com/elevenlabs"
+    tags: [ai]
+  - name: "Replit"
+    tier: known
+    ats_type: ashby
+    board_token: "replit"
+    careers_url: "https://jobs.ashbyhq.com/replit"
+    tags: [ai, devtools]
+  - name: "Cerebras"
+    tier: known
+    ats_type: ashby
+    board_token: "cerebras"
+    careers_url: "https://jobs.ashbyhq.com/cerebras"
+    tags: [ai, hardware, toronto]
+  - name: "Together AI"
+    tier: known
+    ats_type: greenhouse
+    board_token: "togetherai"
+    careers_url: "https://job-boards.greenhouse.io/togetherai"
+    tags: [ai]
+  - name: "Glean"
+    tier: known
+    ats_type: greenhouse
+    board_token: "gleanwork"
+    careers_url: "https://job-boards.greenhouse.io/gleanwork"
+    tags: [ai]
+  - name: "Figure AI"
+    tier: known
+    ats_type: greenhouse
+    board_token: "figureai"
+    careers_url: "https://job-boards.greenhouse.io/figureai"
+    aliases: ["Figure"]
+    tags: [ai, robotics]
+  - name: "Physical Intelligence"
+    tier: known
+    ats_type: ashby
+    board_token: "physicalintelligence"
+    careers_url: "https://jobs.ashbyhq.com/physicalintelligence"
+    tags: [ai-lab, robotics]
+  - name: "Sierra"
+    tier: known
+    ats_type: ashby
+    board_token: "sierra"
+    careers_url: "https://jobs.ashbyhq.com/sierra"
+    tags: [ai, toronto]
+  - name: "Mistral AI"
+    tier: known
+    ats_type: custom
+    careers_url: "https://mistral.ai/careers"
+    aliases: ["Mistral"]
+    tags: [ai-lab]
+  - name: "Hugging Face"
+    tier: known
+    ats_type: custom
+    careers_url: "https://apply.workable.com/huggingface/"
+    tags: [ai, remote]
+  - name: "Jane Street"
+    tier: top
+    ats_type: greenhouse
+    board_token: "janestreet"
+    careers_url: "https://job-boards.greenhouse.io/janestreet"
+    tags: [quant, hk]
+  - name: "Hudson River Trading"
+    tier: top
+    ats_type: greenhouse
+    board_token: "wehrtyou"
+    careers_url: "https://job-boards.greenhouse.io/wehrtyou"
+    aliases: ["HRT"]
+    tags: [quant, hk]
+  - name: "Jump Trading"
+    tier: top
+    ats_type: greenhouse
+    board_token: "jumptrading"
+    careers_url: "https://job-boards.greenhouse.io/jumptrading"
+    tags: [quant, hk]
+  - name: "Citadel"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.citadel.com/careers/open-opportunities/students/"
+    tags: [quant, hk]
+  - name: "Citadel Securities"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.citadelsecurities.com/careers/open-opportunities/students/"
+    tags: [quant, hk]
+  - name: "Two Sigma"
+    tier: top
+    ats_type: custom
+    careers_url: "https://careers.twosigma.com/careers/SearchJobs"
+    tags: [quant]
+  - name: "D. E. Shaw"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.deshaw.com/careers"
+    aliases: ["DE Shaw", "D.E. Shaw"]
+    tags: [quant]
+  - name: "Susquehanna"
+    tier: top
+    ats_type: custom
+    careers_url: "https://careers.sig.com/search-results"
+    aliases: ["SIG", "Susquehanna International Group"]
+    tags: [quant]
+  - name: "Millennium"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.mlp.com/careers/"
+    tags: [quant, hk]
+  - name: "Bridgewater"
+    tier: top
+    ats_type: custom
+    careers_url: "https://www.bridgewater.com/working-at-bridgewater"
+    tags: [quant]
+  - name: "DRW"
+    tier: top
+    ats_type: greenhouse
+    board_token: "drweng"
+    careers_url: "https://job-boards.greenhouse.io/drweng"
+    tags: [quant]
+  - name: "IMC Trading"
+    tier: top
+    ats_type: greenhouse
+    board_token: "imc"
+    careers_url: "https://job-boards.greenhouse.io/imc"
+    aliases: ["IMC"]
+    tags: [quant, hk]
+  - name: "Optiver"
+    tier: top
+    ats_type: greenhouse
+    board_token: "optiverus"
+    careers_url: "https://job-boards.greenhouse.io/optiverus"
+    tags: [quant, hk]
+  - name: "Five Rings"
+    tier: top
+    ats_type: greenhouse
+    board_token: "fiveringsllc"
+    careers_url: "https://job-boards.greenhouse.io/fiveringsllc"
+    tags: [quant]
+  - name: "Tower Research Capital"
+    tier: top
+    ats_type: greenhouse
+    board_token: "towerresearchcapital"
+    careers_url: "https://job-boards.greenhouse.io/towerresearchcapital"
+    aliases: ["Tower Research", "Capital de Recherche Tower"]
+    tags: [quant]
+  - name: "Virtu Financial"
+    tier: top
+    ats_type: greenhouse
+    board_token: "virtu"
+    careers_url: "https://job-boards.greenhouse.io/virtu"
+    tags: [quant]
+  - name: "Akuna Capital"
+    tier: top
+    ats_type: greenhouse
+    board_token: "akunacapital"
+    careers_url: "https://job-boards.greenhouse.io/akunacapital"
+    aliases: ["Akuna"]
+    tags: [quant]
+  - name: "Point72"
+    tier: top
+    ats_type: greenhouse
+    board_token: "point72"
+    careers_url: "https://job-boards.greenhouse.io/point72"
+    tags: [quant, hk]
+  - name: "Squarepoint Capital"
+    tier: top
+    ats_type: greenhouse
+    board_token: "squarepointcapital"
+    careers_url: "https://job-boards.greenhouse.io/squarepointcapital"
+    aliases: ["Squarepoint"]
+    tags: [quant, hk]
+  - name: "Flow Traders"
+    tier: top
+    ats_type: greenhouse
+    board_token: "flowtraders"
+    careers_url: "https://job-boards.greenhouse.io/flowtraders"
+    tags: [quant, hk]
+  - name: "Chicago Trading Company"
+    tier: top
+    ats_type: greenhouse
+    board_token: "chicagotrading"
+    careers_url: "https://job-boards.greenhouse.io/chicagotrading"
+    aliases: ["CTC"]
+    tags: [quant]
+  - name: "XTX Markets"
+    tier: top
+    ats_type: greenhouse
+    board_token: "xtxmarketstechnologies"
+    careers_url: "https://job-boards.greenhouse.io/xtxmarketstechnologies"
+    aliases: ["XTX"]
+    tags: [quant]
+  - name: "Qube Research & Technologies"
+    tier: top
+    ats_type: greenhouse
+    board_token: "quberesearchandtechnologies"
+    careers_url: "https://job-boards.greenhouse.io/quberesearchandtechnologies"
+    aliases: ["QRT"]
+    tags: [quant, hk]
+  - name: "Voleon"
+    tier: top
+    ats_type: ashby
+    board_token: "voleon"
+    careers_url: "https://jobs.ashbyhq.com/voleon"
+    tags: [quant]
+  - name: "Garda Capital Partners"
+    tier: known
+    ats_type: greenhouse
+    board_token: "gardacp"
+    careers_url: "https://job-boards.greenhouse.io/gardacp"
+    tags: [quant]
+  - name: "Belvedere Trading"
+    tier: known
+    ats_type: lever
+    board_token: "belvederetrading"
+    careers_url: "https://jobs.lever.co/belvederetrading"
+    tags: [quant]
+  - name: "Valkyrie Trading"
+    tier: known
+    ats_type: lever
+    board_token: "valkyrietrading"
+    careers_url: "https://jobs.lever.co/valkyrietrading"
+    tags: [quant]
+  - name: "BlackRock"
+    tier: known
+    ats_type: workday
+    workday_tenant: "blackrock.wd1.myworkdayjobs.com"
+    workday_site: "BlackRock_Professional"
+    careers_url: "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional"
+    tags: [finance, hk, toronto]
+  - name: "Goldman Sachs"
+    tier: known
+    ats_type: custom
+    careers_url: "https://higher.gs.com/campus"
+    tags: [bank, hk, toronto]
+  - name: "J.P. Morgan"
+    tier: known
+    ats_type: custom
+    careers_url: "https://careers.jpmorgan.com/global/en/students/programs"
+    aliases: ["JPMorgan Chase", "JPMorgan"]
+    tags: [bank, hk, toronto]
+  - name: "Morgan Stanley"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.morganstanley.com/careers/students-graduates"
+    tags: [bank, hk, toronto]
+  - name: "Mastercard"
+    tier: known
+    ats_type: workday
+    workday_tenant: "mastercard.wd1.myworkdayjobs.com"
+    workday_site: "CorporateCareers"
+    careers_url: "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
+    tags: [fintech, vancouver]
+  - name: "Visa"
+    tier: known
+    ats_type: workday
+    workday_tenant: "visa.wd5.myworkdayjobs.com"
+    workday_site: "Visa"
+    careers_url: "https://visa.wd5.myworkdayjobs.com/Visa"
+    tags: [fintech, toronto]
+  - name: "Capital One"
+    tier: known
+    ats_type: workday
+    workday_tenant: "capitalone.wd12.myworkdayjobs.com"
+    workday_site: "Capital_One"
+    careers_url: "https://capitalone.wd12.myworkdayjobs.com/Capital_One"
+    tags: [fintech, bank, toronto]
+  - name: "Crypto.com"
+    tier: known
+    ats_type: lever
+    board_token: "crypto"
+    careers_url: "https://jobs.lever.co/crypto"
+    aliases: ["Foris DAX"]
+    tags: [crypto, hk]
+  - name: "OKX"
+    tier: known
+    ats_type: greenhouse
+    board_token: "okx"
+    careers_url: "https://job-boards.greenhouse.io/okx"
+    tags: [crypto, hk]
+  - name: "Binance"
+    tier: known
+    ats_type: greenhouse
+    board_token: "binance"
+    careers_url: "https://job-boards.greenhouse.io/binance"
+    tags: [crypto, hk]
+  - name: "Kraken"
+    tier: known
+    ats_type: ashby
+    board_token: "kraken.com"
+    careers_url: "https://jobs.ashbyhq.com/kraken.com"
+    tags: [crypto, remote]
+  - name: "Ripple"
+    tier: known
+    ats_type: greenhouse
+    board_token: "ripple"
+    careers_url: "https://job-boards.greenhouse.io/ripple"
+    tags: [crypto, toronto]
+  - name: "Gemini"
+    tier: known
+    ats_type: greenhouse
+    board_token: "gemini"
+    careers_url: "https://job-boards.greenhouse.io/gemini"
+    tags: [crypto]
+  - name: "Chainalysis"
+    tier: known
+    ats_type: ashby
+    board_token: "chainalysis-careers"
+    careers_url: "https://jobs.ashbyhq.com/chainalysis-careers"
+    tags: [crypto]
+  - name: "Fireblocks"
+    tier: known
+    ats_type: greenhouse
+    board_token: "fireblocks"
+    careers_url: "https://job-boards.greenhouse.io/fireblocks"
+    tags: [crypto]
+  - name: "Wintermute"
+    tier: top
+    ats_type: lever
+    board_token: "wintermute-trading"
+    careers_url: "https://jobs.lever.co/wintermute-trading"
+    tags: [crypto, quant]
+  - name: "Kalshi"
+    tier: known
+    ats_type: ashby
+    board_token: "kalshi"
+    careers_url: "https://jobs.ashbyhq.com/kalshi"
+    tags: [fintech]
+  - name: "Airwallex"
+    tier: known
+    ats_type: ashby
+    board_token: "airwallex"
+    careers_url: "https://jobs.ashbyhq.com/airwallex"
+    tags: [fintech, hk]
+  - name: "Lalamove"
+    tier: known
+    ats_type: lever
+    board_token: "lalamove"
+    careers_url: "https://jobs.lever.co/lalamove"
+    tags: [hk]
+  - name: "Animoca Brands"
+    tier: known
+    ats_type: lever
+    board_token: "animocabrands"
+    careers_url: "https://jobs.lever.co/animocabrands"
+    tags: [crypto, hk, gaming]
+  - name: "Amber Group"
+    tier: known
+    ats_type: lever
+    board_token: "ambergroup"
+    careers_url: "https://jobs.lever.co/ambergroup"
+    tags: [crypto, hk, quant]
+  - name: "HSBC"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.hsbc.com/careers/students-and-graduates"
+    aliases: ["HSBC Hong Kong"]
+    tags: [bank, hk, vancouver]
+  - name: "Standard Chartered"
+    tier: known
+    ats_type: custom
+    careers_url: "https://jobs.standardchartered.com"
+    tags: [bank, hk]
+  - name: "HKEX"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.hkexgroup.com/Careers"
+    tags: [finance, hk]
+  - name: "Hang Seng Bank"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.hangseng.com/en-hk/about-us/careers/"
+    tags: [bank, hk]
+  - name: "Cathay Pacific"
+    tier: known
+    ats_type: custom
+    careers_url: "https://careers.cathaypacific.com"
+    tags: [hk]
+  - name: "Tencent"
+    tier: known
+    ats_type: custom
+    careers_url: "https://careers.tencent.com/en-us/"
+    tags: [big-tech, hk]
+  - name: "Alibaba"
+    tier: known
+    ats_type: custom
+    careers_url: "https://talent-holding.alibaba.com"
+    tags: [big-tech, hk]
+  - name: "Klook"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.klook.com/careers/"
+    tags: [hk]
+  - name: "WeLab"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.welab.co/en/careers"
+    tags: [fintech, hk]
+  - name: "HashKey Group"
+    tier: known
+    ats_type: custom
+    careers_url: "https://group.hashkey.com/en/careers"
+    tags: [crypto, hk]
+  - name: "Bullish"
+    tier: known
+    ats_type: custom
+    careers_url: "https://bullish.com/careers"
+    tags: [crypto, hk]
+  - name: "HKSTP"
+    tier: known
+    ats_type: custom
+    careers_url: "https://www.hkstp.org/en/about-us/careers"
+    aliases: ["Hong Kong Science and Technology Parks"]
+    tags: [hk]
+
+  # Tier-only entries (added 2026-12-01): not scraped (no careers_url), here so their roles from the
+  # GitHub lists pass the tier gate. Defense / government contractors are left out on purpose:
+  # their internships require citizenship or a clearance.
+  - name: "IBM"
+    tier: top
+    ats_type: custom
+    tags: [big-tech, tier-only]
+  - name: "Qualcomm"
+    tier: top
+    ats_type: custom
+    tags: [big-tech, semis, tier-only]
+  - name: "Cisco"
+    tier: top
+    ats_type: custom
+    aliases: ["Cisco Systems"]
+    tags: [big-tech, tier-only]
+  - name: "Oracle"
+    tier: top
+    ats_type: custom
+    tags: [big-tech, tier-only]
+  - name: "LinkedIn"
+    tier: top
+    ats_type: custom
+    tags: [big-tech, tier-only]
+  - name: "ServiceNow"
+    tier: known
+    ats_type: custom
+    tags: [saas, tier-only]
+  - name: "PayPal"
+    tier: known
+    ats_type: custom
+    tags: [fintech, tier-only]
+  - name: "Docusign"
+    tier: known
+    ats_type: custom
+    tags: [saas, tier-only]
+  - name: "Autodesk"
+    tier: known
+    ats_type: custom
+    tags: [saas, tier-only]
+  - name: "Intuit"
+    tier: known
+    ats_type: custom
+    tags: [saas, tier-only]
+  - name: "Samsung"
+    tier: known
+    ats_type: custom
+    aliases: ["Samsung Semiconductor", "Samsung Electronics", "Samsung Research America"]
+    tags: [big-tech, semis, tier-only]
+  - name: "Micron Technology"
+    tier: known
+    ats_type: custom
+    aliases: ["Micron"]
+    tags: [semis, tier-only]
+  - name: "Texas Instruments"
+    tier: known
+    ats_type: custom
+    tags: [semis, tier-only]
+  - name: "ASML"
+    tier: known
+    ats_type: custom
+    tags: [semis, tier-only]
+  - name: "Analog Devices"
+    tier: known
+    ats_type: custom
+    tags: [semis, tier-only]
+  - name: "KLA"
+    tier: known
+    ats_type: custom
+    tags: [semis, tier-only]
+  - name: "Applied Materials"
+    tier: known
+    ats_type: custom
+    tags: [semis, tier-only]
+  - name: "GlobalFoundries"
+    tier: known
+    ats_type: custom
+    tags: [semis, tier-only]
+  - name: "Marvell"
+    tier: known
+    ats_type: custom
+    aliases: ["Marvell Technology"]
+    tags: [semis, tier-only]
+  - name: "Cadence Design Systems"
+    tier: known
+    ats_type: custom
+    aliases: ["Cadence"]
+    tags: [semis, tier-only]
+  - name: "Western Digital"
+    tier: known
+    ats_type: custom
+    tags: [semis, tier-only]
+  - name: "onsemi"
+    tier: known
+    ats_type: custom
+    tags: [semis, tier-only]
+  - name: "Keysight Technologies"
+    tier: known
+    ats_type: custom
+    aliases: ["Keysight"]
+    tags: [semis, tier-only]
+  - name: "Hewlett Packard Enterprise"
+    tier: known
+    ats_type: custom
+    aliases: ["HPE"]
+    tags: [big-tech, tier-only]
+  - name: "HP Inc."
+    tier: known
+    ats_type: custom
+    aliases: ["HP", "Hewlett Packard (HP)"]
+    tags: [big-tech, tier-only]
+  - name: "Dell Technologies"
+    tier: known
+    ats_type: custom
+    aliases: ["Dell"]
+    tags: [big-tech, tier-only]
+  - name: "Rivian"
+    tier: known
+    ats_type: custom
+    aliases: ["Rivian and Volkswagen Group Technologies"]
+    tags: [auto, tier-only]
+  - name: "Lucid Motors"
+    tier: known
+    ats_type: custom
+    tags: [auto, tier-only]
+  - name: "General Motors"
+    tier: known
+    ats_type: custom
+    aliases: ["GM"]
+    tags: [auto, tier-only]
+  - name: "Toyota Research Institute"
+    tier: known
+    ats_type: custom
+    tags: [auto, ai, tier-only]
+  - name: "Aptiv"
+    tier: known
+    ats_type: custom
+    tags: [auto, tier-only]
+  - name: "Nintendo"
+    tier: known
+    ats_type: custom
+    tags: [games, tier-only]
+  - name: "Garmin"
+    tier: known
+    ats_type: custom
+    tags: [hardware, tier-only]
+  - name: "Bose"
+    tier: known
+    ats_type: custom
+    tags: [hardware, tier-only]
+  - name: "Motorola Solutions"
+    tier: known
+    ats_type: custom
+    tags: [hardware, tier-only]
+  - name: "Trimble"
+    tier: known
+    ats_type: custom
+    tags: [hardware, tier-only]
+  - name: "Zebra Technologies"
+    tier: known
+    ats_type: custom
+    tags: [hardware, tier-only]
+  - name: "Philips"
+    tier: known
+    ats_type: custom
+    tags: [hardware, tier-only]
+  - name: "ABB"
+    tier: known
+    ats_type: custom
+    tags: [industrial, tier-only]
+  - name: "Honeywell"
+    tier: known
+    ats_type: custom
+    aliases: ["Honeywell Aerospace"]
+    tags: [industrial, tier-only]
+  - name: "John Deere"
+    tier: known
+    ats_type: custom
+    aliases: ["Deere & Company"]
+    tags: [industrial, tier-only]
+  - name: "Bosch"
+    tier: known
+    ats_type: custom
+    aliases: ["Robert Bosch"]
+    tags: [industrial, tier-only]
+  - name: "T-Mobile"
+    tier: known
+    ats_type: custom
+    tags: [telecom, tier-only]
+  - name: "Walmart"
+    tier: known
+    ats_type: custom
+    aliases: ["Walmart Global Tech"]
+    tags: [retail-tech, tier-only]
+  - name: "Citi"
+    tier: known
+    ats_type: custom
+    aliases: ["Citigroup"]
+    tags: [bank, tier-only]
+  - name: "State Street"
+    tier: known
+    ats_type: custom
+    tags: [bank, tier-only]
+  - name: "Intercontinental Exchange"
+    tier: known
+    ats_type: custom
+    aliases: ["ICE"]
+    tags: [fintech, tier-only]
+  - name: "Genentech"
+    tier: known
+    ats_type: custom
+    tags: [biotech, tier-only]
+  - name: "Allen Institute for AI"
+    tier: known
+    ats_type: custom
+    aliases: ["The Allen Institute for AI", "AI2", "Ai2"]
+    tags: [ai-lab, tier-only]
+  - name: "SRI International"
+    tier: known
+    ats_type: custom
+    tags: [research, tier-only]
+  - name: "Graphcore"
+    tier: known
+    ats_type: custom
+    tags: [ai-hardware, tier-only]
+  - name: "SambaNova"
+    tier: known
+    ats_type: custom
+    aliases: ["SambaNova Systems"]
+    tags: [ai-hardware, tier-only]
+  - name: "Ciena"
+    tier: known
+    ats_type: custom
+    tags: [canada, telecom, tier-only]
+  - name: "CAE"
+    tier: known
+    ats_type: custom
+    tags: [canada, tier-only]
+  - name: "MDA Space"
+    tier: known
+    ats_type: custom
+    aliases: ["MDA"]
+    tags: [canada, space, tier-only]
+  - name: "Huawei"
+    tier: known
+    ats_type: custom
+    aliases: ["Huawei Technologies Canada"]
+    tags: [canada, tier-only]
+  - name: "Magnet Forensics"
+    tier: known
+    ats_type: custom
+    tags: [canada, security, tier-only]
+  - name: "OpenText"
+    tier: known
+    ats_type: custom
+    tags: [canada, tier-only]
+  - name: "Ericsson"
+    tier: known
+    ats_type: custom
+    tags: [canada, telecom, tier-only]
+  - name: "Nokia"
+    tier: known
+    ats_type: custom
+    tags: [canada, telecom, tier-only]
+
+  # Japan (added 2026-12-01). English-language internships that state visa support for
+  # international students, scraped from their public Lever boards. Other Japan employers
+  # checked: PayPay (Greenhouse, no internships, locations say only "Hybrid"); SmartNews and
+  # Rapyuta (Workable, no internships); Preferred Networks (Talentio), Money Forward (HRMOS),
+  # Mercari, LY Corp, Sakana AI (no supported board found).
+  - name: "Woven by Toyota"
+    tier: top
+    ats_type: lever
+    board_token: "woven-by-toyota"
+    careers_url: "https://jobs.lever.co/woven-by-toyota"
+    aliases: ["Woven Planet", "Woven"]
+    tags: [japan, sponsors-visa, auto, ai]
+  - name: "Mujin"
+    tier: top
+    ats_type: lever
+    board_token: "mujininc"
+    careers_url: "https://jobs.lever.co/mujininc"
+    aliases: ["Mujin Inc", "MUJIN"]
+    tags: [japan, sponsors-visa, robotics]

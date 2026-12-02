@@ -1,0 +1,71 @@
+{
+ "updated_at": "2026-12-01T02:04:12Z",
+ "jobs": {
+  "amazon:10401402": {
+   "active": false,
+   "category": "AI/ML",
+   "closed": "2026-09-02",
+   "company": "Amazon",
+   "degrees": [],
+   "external_id": "10401402",
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-09-02",
+   "locations": [
+    "Berlin, Berlin, DEU"
+   ],
+   "posted": "2026-04-23",
+   "title": "Software Dev Engineer Intern Machine Learning, Amazon Robotics",
+   "url": "https://www.amazon.jobs/en/jobs/10401402/software-dev-engineer-intern-machine-learning-amazon-robotics"
+  },
+  "amazon:10418355": {
+   "active": true,
+   "category": "Software",
+   "company": "Amazon",
+   "degrees": [],
+   "external_id": "10418355",
+   "first_seen": "2026-07-09",
+   "last_seen": "2026-12-01",
+   "locations": [
+    "Dublin, IRL"
+   ],
+   "posted": "2026-05-13",
+   "title": "2027 Software Dev Engineer Intern",
+   "url": "https://www.amazon.jobs/en/jobs/10418355/2027-software-dev-engineer-intern"
+  },
+  "hudson-river-trading:8052083": {
+   "active": true,
+   "category": "Software",
+   "company": "Hudson River Trading",
+   "degrees": [],
+   "external_id": "8052083",
+   "first_seen": "2026-08-03",
+   "last_seen": "2026-12-01",
+   "locations": [
+    "Austin, TX, United States",
+    "Chicago, Illinois, United States",
+    "London, United Kingdom",
+    "New York, NY, United States",
+    "Singapore"
+   ],
+   "posted": "2026-07-13",
+   "title": "Software Engineering Internship (C++ or Python) – Summer 2027",
+   "url": "https://www.hudsonrivertrading.com/careers/job/?gh_jid=8052083"
+  },
+  "ibm:134050": {
+   "active": true,
+   "category": "Software",
+   "closed": "2026-11-30",
+   "company": "IBM",
+   "degrees": [],
+   "external_id": "134050",
+   "first_seen": "2026-10-15",
+   "last_seen": "2026-12-01",
+   "locations": [
+    "Ehningen, Germany"
+   ],
+   "posted": null,
+   "title": "Praktika im Bereich z/OS Softwareentwicklung (f/m/x)",
+   "url": "https://careers.ibm.com/careers/JobDetail?jobId=134050"
+  }
+ }
+}

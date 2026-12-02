@@ -1,0 +1,14 @@
+[
+ {
+  "find": "Python, Java, TypeScript / JavaScript, SQL, C",
+  "replace": "Java, Python, TypeScript / JavaScript, SQL, C"
+ },
+ {
+  "find": "FastAPI, React, Flask",
+  "replace": "React, FastAPI, Flask"
+ },
+ {
+  "find": "Software Construction (CPSC 210), Data Structures & Algorithms (CPSC 221)",
+  "replace": "Data Structures & Algorithms (CPSC 221), Software Construction (CPSC 210)"
+ }
+]

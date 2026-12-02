@@ -1,0 +1,41 @@
+# Paths left out of the public copy made by tools/export_public.py (one per line; a path
+# ending in / is a whole folder). profile/ is always left out.
+
+# SCOPE (UBC Science Co-op) puller: reads a members-only board through the candidate's login;
+# the Science Co-op terms keep posting text confidential.
+tools/scope_ingest.py
+workflows/scope_pull.md
+tests/test_scope.py
+
+# JobsDB (Hong Kong) scraper and the runner that drove it: the site blocks automated
+# requests, and the public repo must not look like a way around that.
+tools/scrapers/jobsdb.py
+tools/scrapers/jobsdb_jd.py
+tools/runner.py
+workflows/scrape_jobsdb.md
+config/search_queries.yaml
+tests/test_jobsdb.py
+tools/scrapers/fixtures/jobsdb_search_sample.json
+
+# The original Hong Kong tracker stack, which only ever ran on JobsDB (runner.py drove it):
+# keyword filter + scoring, the optional LLM rerank, and the Google Sheets sync. The daily
+# hunt (tools/hunt.py) uses none of it.
+tools/filter.py
+tools/score.py
+tools/extractors.py
+tools/llm_rerank.py
+tools/sheets.py
+tools/sync_to_sheets.py
+config/filter.yaml
+config/relevance.yaml
+workflows/llm_rerank.md
+workflows/sync_to_sheets.md
+workflows/tune_filter_and_score.md
+workflows/scrape_ctgoodjobs.md
+workflows/add_new_scraper.md
+workflows/scrape_ats_generic.md
+tests/test_filter.py
+tests/test_score.py
+tests/test_extractors.py
+tests/test_llm_rerank.py
+tests/test_sheets.py

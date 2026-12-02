@@ -1,0 +1,150 @@
+# Hard keywords for tools/check_package.py: tools, languages, methods and domain nouns a
+# recruiter or ATS searches for. The posting's matching terms are reused exactly when the candidate
+# has them (see the echo-trap rule in workflows/daily_hunt.md); voice words never go here.
+#
+# Each entry: term (display + default match), optional aliases, optional pattern (a regex
+# that replaces the default), optional case: true for case-sensitive matching.
+# Default match = the term or any alias as a whole word, case-insensitive.
+
+keywords:
+  # Languages
+  - { term: Python }
+  - { term: Java, pattern: '\bJava\b(?!\s*Script)' }
+  - { term: JavaScript, pattern: '(?<![\w.])(JavaScript|JS)(?![\w])' }
+  - { term: TypeScript, aliases: [TS] , pattern: '\b(TypeScript|TS)\b' , case: true }
+  - { term: C++, pattern: '(?<![\w+])C\+\+(?![\w+])', case: true }
+  - { term: C#, pattern: '(?<![\w#])C#(?![\w#])', case: true }
+  - { term: C, pattern: '(?<![\w/+#-])C(?![\w+#-])(?=\s*(,|/|and\b|or\b|\)|programming|language|code))', case: true }
+  - { term: Go, pattern: '\b(Golang|Go(?=\s*(,|/|\)|\.(?!\w)|$|and\b|or\b|programming|language)))', case: true }
+  - { term: Rust, case: true }
+  - { term: Kotlin }
+  - { term: Swift, case: true }
+  - { term: Scala, case: true }
+  - { term: R, pattern: '(?<![\w/-])R(?![\w-])(?=\s*(,|/|and\b|or\b|\)|programming|language|studio))', case: true }
+  - { term: MATLAB }
+  - { term: SQL }
+  - { term: Bash, aliases: [shell scripting, shell scripts] }
+  - { term: PowerShell }
+  - { term: HTML }
+  - { term: CSS }
+  - { term: Verilog }
+  - { term: VHDL }
+  # Web / mobile frameworks
+  - { term: React, pattern: '\bReact(?!\s*Native)(\.js)?\b' }
+  - { term: React Native }
+  - { term: Expo, case: true }
+  - { term: Next.js, aliases: [NextJS] }
+  - { term: Node.js, aliases: [NodeJS] }
+  - { term: Vue, aliases: [Vue.js] }
+  - { term: Angular, case: true }
+  - { term: Django }
+  - { term: Flask, case: true }
+  - { term: FastAPI }
+  - { term: Spring Boot }
+  - { term: .NET, pattern: '(?<!\w)\.NET\b' , case: true }
+  - { term: Tailwind CSS, aliases: [Tailwind] }
+  - { term: GraphQL }
+  - { term: REST API, pattern: '\b(REST(ful)?|RESTful)\b', case: true }
+  - { term: Flutter }
+  - { term: iOS, case: true }
+  - { term: Android }
+  # Data / ML
+  - { term: Machine Learning, aliases: [ML], pattern: '\b(machine learning|ML)\b' }
+  - { term: Deep Learning, aliases: [neural network, neural networks, LSTM, LSTMs] }
+  - { term: Computer Vision, aliases: [CV], pattern: '\bcomputer vision\b' }
+  - { term: NLP, aliases: [natural language processing] }
+  - { term: LLM, aliases: [LLMs, large language model, large language models] }
+  - { term: Generative AI, aliases: [GenAI, gen AI, LLM, LLMs, Llama] }
+  - { term: RAG, aliases: [retrieval-augmented generation, retrieval augmented generation], case: true }
+  - { term: AI agents, aliases: [agentic, AI agent, LLM agents] }
+  - { term: Prompt engineering }
+  - { term: PyTorch }
+  - { term: TensorFlow }
+  - { term: Keras }
+  - { term: scikit-learn, aliases: [sklearn] }
+  - { term: pandas }
+  - { term: NumPy }
+  - { term: Jupyter }
+  - { term: LSTM }
+  - { term: Hugging Face, aliases: [HuggingFace, transformers] }
+  - { term: OpenAI API, aliases: [OpenAI] }
+  - { term: Anthropic API, aliases: [Anthropic, Claude] }
+  - { term: Claude Code }
+  - { term: Spark, aliases: [PySpark, Apache Spark] }
+  - { term: Airflow }
+  - { term: dbt, case: true }
+  - { term: Snowflake }
+  - { term: Databricks }
+  - { term: BigQuery }
+  - { term: Kafka }
+  - { term: ETL }
+  - { term: Data pipelines, aliases: [data pipeline] }
+  - { term: Statistics, aliases: [statistical] }
+  - { term: A/B testing }
+  - { term: Time series, aliases: [time-series, time series data] }
+  - { term: Signal processing, aliases: [DSP] }
+  - { term: WebGL }
+  - { term: three.js, aliases: [threejs, Three.js] }
+  - { term: 3D graphics, aliases: [3D rendering, point clouds, point cloud, meshes, 3D visualization] }
+  - { term: Data visualization, aliases: [data visualisation, visualization, visualisation] }
+  - { term: Data analysis, aliases: [data analytics, analytics] }
+  - { term: Dashboards, aliases: [dashboard] }
+  - { term: Tableau }
+  - { term: Power BI }
+  - { term: Excel }
+  - { term: Looker }
+  # Databases
+  - { term: PostgreSQL, aliases: [Postgres] }
+  - { term: MySQL }
+  - { term: SQLite }
+  - { term: MongoDB }
+  - { term: Redis }
+  - { term: DynamoDB }
+  - { term: Elasticsearch }
+  # Cloud / infra / tools
+  - { term: AWS, aliases: [Amazon Web Services] }
+  - { term: Google Cloud, aliases: [GCP, Google Cloud Platform] }
+  - { term: Azure }
+  - { term: Docker }
+  - { term: Kubernetes, aliases: [K8s] }
+  - { term: Terraform }
+  - { term: Linux }
+  - { term: Unix }
+  - { term: Git, pattern: '\bGit\b(?!Hub|Lab)' }
+  - { term: GitHub }
+  - { term: GitHub Actions }
+  - { term: Jenkins }
+  - { term: CI/CD, pattern: '\bCI\s*/\s*CD\b|\bcontinuous integration\b' }
+  - { term: DevOps }
+  - { term: Microservices }
+  - { term: Distributed systems }
+  - { term: Cloud }
+  - { term: Serverless }
+  - { term: Networking, aliases: [TCP/IP, network protocols] }
+  - { term: Jira }
+  # Testing / quality
+  - { term: Unit testing, aliases: [unit tests, unit test] }
+  - { term: Test automation, aliases: [automated testing, automated tests] }
+  - { term: pytest }
+  - { term: JUnit }
+  - { term: Selenium }
+  - { term: Playwright }
+  - { term: Cypress }
+  - { term: QA, aliases: [quality assurance], case: true }
+  # Practice / domain
+  - { term: Agile }
+  - { term: Scrum }
+  - { term: Object-oriented programming, aliases: [OOP, object-oriented] }
+  - { term: Data structures }
+  - { term: Algorithms }
+  - { term: Embedded systems, aliases: [embedded] }
+  - { term: Firmware }
+  - { term: FPGA }
+  - { term: Cybersecurity, aliases: [cyber security, information security, network security, security engineering, application security] }
+  - { term: API, aliases: [APIs] }
+  - { term: Full-stack, aliases: [full stack, fullstack] }
+  - { term: Backend, aliases: [back-end, back end, server-side, FastAPI, Django, Flask, Node.js, Spring Boot] }
+  - { term: Frontend, aliases: [front-end, front end] }
+  - { term: Mobile development, aliases: [mobile app, mobile apps, mobile development, iOS and Android, Android and iOS, React Native] }
+  - { term: UI/UX, aliases: [UX, user experience] }
+  - { term: Figma }

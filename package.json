@@ -1,0 +1,13 @@
+{
+  "name": "job-application-tools",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cover letter renderer for the co-op application pipeline (tools/build_letter.js).",
+  "scripts": {
+    "test": "python -m pytest tests/test_build_resume.py tests/test_build_letter.py"
+  },
+  "dependencies": {
+    "docx": "^8.5.0",
+    "js-yaml": "^4.1.0"
+  }
+}

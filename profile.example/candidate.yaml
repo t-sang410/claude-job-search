@@ -1,0 +1,57 @@
+# Candidate profile (FICTIONAL example). Read by Claude when deciding which roles to apply
+# to (graduation date, work authorization, target window) and by the package check (facts
+# the candidate has).
+
+name: Jordan Lee
+school: UBC (University of British Columbia)
+program: Computer Science (BSc)
+year: 3
+expected_graduation: 2029-05
+gpa: ask   # only where a form requires it
+
+target_window:            # terms the candidate can take
+  start: 2027-01
+  end:   2027-12
+location: Vancouver, anywhere in Canada; elsewhere only at firms that sponsor
+work_authorization: Canadian citizen. Needs sponsorship outside Canada.
+
+languages:
+  english: native
+  korean:  fluent
+
+strong_languages:
+  - Python
+  - Java
+  - SQL
+  - TypeScript
+  - JavaScript
+
+ai_ml_experience:
+  - scikit-learn (TideCast)
+
+frameworks:
+  - FastAPI
+  - React
+  - JavaFX
+  - Streamlit
+
+projects:
+  - ShelfScan — FastAPI/PostgreSQL/React inventory app for a student book exchange
+  - TideCast — scikit-learn tide forecast with a Streamlit dashboard (hackathon)
+  - Pathfinder — JavaFX campus route planner with JUnit tests
+
+work_experience:
+  - company: Acme Logistics (Vancouver)
+    period:  May-Aug 2026
+    role:    Software Developer Intern (invoice matching service)
+    tech_role: true
+  - company: UBC Library
+    period:  2025-2026
+    role:    Library Assistant (part-time)
+    tech_role: false
+
+# Free-text guidance for deciding which roles are worth applying to.
+landability_bias: |
+  Year-3 CS student with one software internship. Favour Vancouver and
+  Canada roles they plausibly qualify for. Roles that want final-year only,
+  completed degrees, PhD/MS, or US work authorization score low.
