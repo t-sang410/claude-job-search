@@ -64,6 +64,22 @@ def repo_files() -> list[str]:
 
 
 # ---------------------------------------------------------------- leak needles
+def _slug(v: str) -> str:
+    return re.sub(r"[\s_]+", "-", v.strip().lower())
+
+
+def repo_name() -> str:
+    """This project's own name (pyproject.toml), e.g. "claude-job-search"."""
+    m = re.search(r'^name\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else ""
+
+
+def is_repo_name(v: str) -> bool:
+    """True for the project's own name in any spelling ("Claude Job Search", "claude-job-search"):
+    a profile may list this very repo as a project, and its name is public, not personal."""
+    return bool(repo_name()) and _slug(v) == _slug(repo_name())
+
+
 def needles() -> list[str]:
     """Personal values from the real profile (not profile.example) that must never appear."""
     c = candidate_profile.resume_content()
@@ -92,7 +108,10 @@ def needles() -> list[str]:
     if len(phone) == 10:  # the common printed forms of the number
         vals.update({f"{phone[:3]}-{phone[3:6]}-{phone[6:]}", f"{phone[:3]} {phone[3:6]} {phone[6:]}"})
     return sorted(v.strip() for v in vals if v and v.strip() and v.strip().lower() != "ask"
-                  and len(v.strip()) >= MIN_NEEDLE)
+                  and len(v.strip()) >= MIN_NEEDLE and not is_repo_name(v))
+
+
+KEEP_ON_REFRESH = {".git", "node_modules", ".venv"}
 
 
 def file_text(p: Path) -> str | None:
@@ -129,8 +148,8 @@ def export(out: Path, force: bool = False) -> dict:
     if out.exists() and any(out.iterdir()):
         if not force:
             raise SystemExit(f"export_public: {out} is not empty (use --force to replace it)")
-        for child in out.iterdir():  # replace everything but the public repo's own .git
-            if child.name == ".git":
+        for child in out.iterdir():  # replace everything but the public repo's .git and installed deps
+            if child.name in KEEP_ON_REFRESH:
                 continue
             shutil.rmtree(child) if child.is_dir() and not child.is_symlink() else child.unlink()
     pats = patterns()
