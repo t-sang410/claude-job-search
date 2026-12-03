@@ -10,9 +10,7 @@ A job-search pipeline for students, run by [Claude Code](https://claude.com/clau
 ![Node 18+](https://img.shields.io/badge/node-18%2B-5fa04e)
 ![Runs in Claude Code](https://img.shields.io/badge/runs%20in-Claude%20Code-d97757)
 
-<a href="docs/demo.mp4"><img src="docs/demo.gif" alt="Demo: Claude Code runs the daily hunt, drops roles you can't take, tailors a one-page resume and cover letter, and catches phrases copied from the posting" width="100%"></a>
-
-<sub>▶ <a href="docs/demo.mp4">Watch the 22-second demo with sound</a></sub>
+<img src="docs/demo.gif" alt="Demo: Claude Code runs the daily hunt, drops roles you can't take, tailors a one-page resume and cover letter, and catches phrases copied from the posting" width="100%">
 
 </div>
 
@@ -157,7 +155,7 @@ Open Claude Code in the repo folder. The skill and agent in `.claude/` load auto
 ```
 .claude/          skills/application-package, agents/application-reviewer (loaded by Claude Code here)
 config/           hunt, company and keyword config; resume fonts (LM Roman 10, GUST Font License)
-docs/             the demo video
+docs/             the demo GIF
 profile/          YOUR files (git-ignored); profile.example/ is the fictional template
 tools/            hunt, decide, scrapers, resume and letter builders, checks, review, export
 workflows/        the instructions Claude follows
