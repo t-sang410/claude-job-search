@@ -37,14 +37,16 @@ Say *"run the daily hunt"* and Claude finds postings, drops the ones you can't t
 ## How it works
 
 ```mermaid
-flowchart LR
-    A["Discover<br>job boards,<br>GitHub lists"] --> B["Hard filter<br>citizenship, sponsorship,<br>region, tier"]
-    B --> C["Dedupe<br>same role,<br>many sources"]
-    C --> D{"Claude decides<br>apply / skip,<br>variant"}
-    D --> E["Build<br>resume, bullets,<br>cover letter"]
-    E --> F["Check<br>ATS text, keywords,<br>echoes"]
-    F --> G["Review<br>2nd reader,<br>top roles"]
-    G --> H[("Tracker<br>optional Notion")]
+flowchart TB
+    subgraph find ["1 · Find"]
+        direction LR
+        A["Discover<br>job boards, GitHub lists"] --> B["Hard filter<br>citizenship, sponsorship, region"] --> C["Dedupe<br>same role, many sources"] --> D{"Claude decides<br>apply or skip"}
+    end
+    subgraph make ["2 · Build"]
+        direction LR
+        E["Tailor<br>resume + cover letter"] --> F["Check<br>ATS, keywords, echoes"] --> G["Review<br>2nd reader, top roles"] --> H[("Track<br>optional Notion")]
+    end
+    find --> make
 ```
 
 The repo follows a simple split: **workflows** (`workflows/*.md`) are plain-language instructions Claude follows; **tools** (`tools/`) are deterministic scripts that do the actual work; Claude sits in between, making the judgment calls and running the tools. See [CLAUDE.md](CLAUDE.md).
